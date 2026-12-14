@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK SHOES &amp; COLLECTION — Pro Admin Panel</title>
+<style>
+:root{
+  --bg:#0d0e11;
+  --panel:#15171c;
+  --panel-2:#1c1f26;
+  --card:#ffffff;
+  --ink:#121316;
+  --muted:#6c727f;
+  --gold:#d4af37;
+  --gold-2:#f0cf65;
+  --gold-soft:rgba(212,175,55,.14);
+  --line:#e6e3da;
+  --line-dark:#262a34;
+  --ok:#16a34a;
+  --err:#dc2626;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#f4f2ec;
+  color:var(--ink);
+  line-height:1.45;
+  padding-bottom:92px;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+
+/* Top Bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);color:#fff;
+  border-bottom:1px solid var(--line-dark);
+  padding:12px 16px;
+}
+.topbar-in{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand-box{display:flex;align-items:center;gap:12px}
+.brand-badge{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),#8d6e12);
+  color:var(--bg);font-weight:900;font-size:16px;
+  display:grid;place-items:center;letter-spacing:.03em;flex:0 0 auto;
+}
+.brand-title{font-weight:800;font-size:15px;letter-spacing:.04em;color:#fff}
+.brand-title span{color:var(--gold)}
+.brand-sub{font-size:11px;color:#9aa1b0}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  padding:10px 15px;border-radius:11px;font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:.18s ease;white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#111}
+.btn-gold:hover{filter:brightness(1.04)}
+.btn-dark{background:var(--bg);color:var(--gold);border:1px solid var(--line-dark)}
+.btn-light{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-light:hover{border-color:var(--gold)}
+.btn-ghost{background:var(--panel-2);color:#e5e7eb;border:1px solid var(--line-dark)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:#fee2e2;color:var(--err)}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:9px}
+
+/* KPI Strip */
+.kpi-strip{
+  max-width:1160px;margin:14px auto 0;padding:0 14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+@media(min-width:768px){.kpi-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+}
+.kpi small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi strong{font-size:20px;font-weight:800;color:var(--ink)}
+.kpi i{
+  width:36px;height:36px;border-radius:10px;background:var(--gold-soft);
+  color:#8f6d0d;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:800;
+}
+
+/* Navigation Tabs */
+.nav-wrap{
+  max-width:1160px;margin:12px auto 0;padding:0 14px;
+}
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;background:#fff;padding:6px;
+  border-radius:14px;border:1px solid var(--line);scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:1 0 auto;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;
+  color:var(--muted);white-space:nowrap;transition:.18s;
+}
+.tabs button.on{background:var(--bg);color:var(--gold)}
+
+/* Main Container */
+.wrap{max-width:1160px;margin:14px auto;padding:0 14px}
+.sec{display:none}.sec.on{display:block}
+
+/* Guide Banner */
+.guide{
+  background:linear-gradient(135deg,#fffdf6,#fbf5e2);
+  border:1px solid #ead58b;border-radius:14px;padding:13px 15px;
+  margin-bottom:14px;font-size:13px;color:#4a3905;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.guide b{color:#291f02}
+
+/* Cards */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:18px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line);
+}
+.card-head h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+
+/* Grid & Form Controls */
+.g2{display:grid;grid-template-columns:1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr;gap:13px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+.fg{margin-bottom:13px}
+.fg label{
+  display:block;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;color:#4b505c;margin-bottom:6px;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;
+  font-size:14px;background:#fff;transition:.15s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+
+/* Quick Chips for Sizes & Colors */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{
+  padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;
+  border:1px solid var(--line);background:#faf9f5;color:#333;
+}
+.chip:hover{border-color:var(--gold);background:var(--gold-soft)}
+.swatch-btn{
+  width:26px;height:26px;border-radius:8px;border:2px solid #fff;
+  box-shadow:0 0 0 1px #c5c2b8;position:relative;
+}
+.swatch-btn:hover{transform:scale(1.1)}
+
+/* Upload Dropzone */
+.dropzone{
+  border:2px dashed #d6cfc0;background:#fcfbf7;border-radius:14px;
+  padding:16px;text-align:center;transition:.18s;
+}
+.dropzone:hover{border-color:var(--gold);background:#fffdf5}
+.dropzone p{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Image Preview Strip */
+.img-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.img-tile{
+  position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;
+  border:1.5px solid var(--gold);background:#f7f5f0;
+}
+.img-tile img{width:100%;height:100%;object-fit:cover}
+.img-tile .del-x{
+  position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+  background:rgba(17,17,17,.82);color:#fff;font-size:13px;font-weight:700;
+  display:grid;place-items:center;
+}
+.img-tile .main-tag{
+  position:absolute;bottom:0;left:0;right:0;background:rgba(17,17,17,.78);
+  color:var(--gold);font-size:9px;font-weight:800;text-align:center;padding:2px 0;
+  text-transform:uppercase;
+}
+
+/* Search & Filter Bar inside Products */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{
+  padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;background:#fff;
+}
+.toolbar input{flex:1;min-width:170px}
+
+/* Product Cards */
+.prod-card{
+  display:flex;gap:12px;align-items:center;padding:12px;
+  border:1px solid var(--line);border-radius:14px;margin-bottom:10px;
+  background:#fff;transition:.15s;
+}
+.prod-card:hover{border-color:#d8cfa8}
+.prod-thumb{
+  width:72px;height:72px;border-radius:11px;object-fit:cover;
+  background:#f4f2ec;border:1px solid var(--line);flex:0 0 auto;
+}
+.prod-meta{flex:1;min-width:0}
+.prod-meta h4{
+  font-size:14px;font-weight:800;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.prod-price{font-size:14px;font-weight:800;color:var(--ink);margin-top:2px}
+.prod-price s{color:#9ca3af;font-weight:600;font-size:12px;margin-left:5px}
+.prod-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.badge{
+  background:#f4f2ec;color:#374151;padding:2px 8px;border-radius:6px;
+  font-size:11px;font-weight:700;
+}
+.badge-gold{background:var(--gold-soft);color:#7c5d06}
+.prod-btns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+@media(min-width:560px){.prod-btns{flex-direction:row}}
+
+/* Review Item */
+.rev-card{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:13px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;
+}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+
+/* Bottom Sticky Publish Bar */
+.pub-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:rgba(13,14,17,.96);backdrop-filter:blur(8px);
+  border-top:1.5px solid var(--gold);padding:11px 16px;
+}
+.pub-in{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.pub-status{color:#d1d5db;font-size:12px}
+.pub-status b{color:var(--gold)}
+
+/* Toast */
+#toast{
+  position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-10px);
+  background:var(--bg);color:var(--gold);border:1px solid var(--gold);
+  padding:10px 18px;border-radius:99px;font-size:13px;font-weight:800;
+  z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-box">
+      <div class="brand-badge">MK</div>
+      <div>
+        <div class="brand-title">MK SHOES &amp; COLLECTION <span>PRO ADMIN</span></div>
+        <div class="brand-sub">Easy Storefront Builder &amp; Live Exporter</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+        📥 Import Old index.html
+        <input type="file" accept=".html" hidden onchange="importHTML(event)">
+      </label>
+      <button class="btn btn-ghost btn-sm" onclick="resetDemoData()">🔄 Sample Data</button>
+    </div>
+  </div>
+</header>
+
+<!-- Quick Stats -->
+<div class="kpi-strip">
+  <div class="kpi">
+    <div><small>Total Shoes</small><strong id="k-prods">0</strong></div>
+    <i>👟</i>
+  </div>
+  <div class="kpi">
+    <div><small>Banners &amp; Tiles</small><strong id="k-med">0</strong></div>
+    <i>🖼️</i>
+  </div>
+  <div class="kpi">
+    <div><small>Reviews</small><strong id="k-revs">0</strong></div>
+    <i>⭐</i>
+  </div>
+  <div class="kpi">
+    <div><small>WhatsApp Order</small><strong id="k-wa" style="font-size:14px">Ready</strong></div>
+    <i>💬</i>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-wrap">
+  <nav class="tabs">
+    <button class="on" onclick="switchTab('t-prod',this)">👟 Shoes &amp; Catalog</button>
+    <button onclick="switchTab('t-med',this)">🖼️ Logo, Banners &amp; Tiles</button>
+    <button onclick="switchTab('t-rev',this)">⭐ Customer Reviews</button>
+    <button onclick="switchTab('t-cfg',this)">⚙️ Shop &amp; WhatsApp Settings</button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <div class="guide">
+    <div>💡</div>
+    <div>
+      <b>Aasan 3-Step Workflow:</b>
+      (1) Upar <b>Import Old index.html</b> se apni purani website ka data/photos load karein (ya yahin naye shoes add karein).
+      (2) Shoes, prices, sizes, banners ya settings update karein.
+      (3) Neeche gold button <b>Download Updated index.html</b> dabaa kar nayi file apni hosting/website folder mein upload kar dein.
+    </div>
+  </div>
+
+  <!-- TAB 1: PRODUCTS -->
+  <section id="t-prod" class="sec on">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="form-title">➕ Naya Shoe Add Karein</h2>
+        <button class="btn btn-light btn-sm" id="cancel-edit" style="display:none" onclick="resetProdForm()">✕ Cancel Edit</button>
+      </div>
+      <input type="hidden" id="edit-idx" value="-1">
+
+      <div class="g3">
+        <div class="fg">
+          <label>Shoe Name / Article Title</label>
+          <input id="p-name" placeholder="Maslan: MK ROYAL LOAFER BLACK">
+        </div>
+        <div class="fg">
+          <label>Category</label>
+          <select id="p-cat">
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Kids">Kids</option>
+            <option value="Sneakers">Sneakers</option>
+            <option value="Formal">Formal</option>
+            <option value="Sandals">Sandals</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Article Code (Optional)</label>
+          <input id="p-code" placeholder="Maslan: MK-101">
+        </div>
+      </div>
+
+      <div class="g3">
+        <div class="fg">
+          <label>Sale Price (Rs.)</label>
+          <input id="p-price" type="number" min="1" placeholder="3499">
+        </div>
+        <div class="fg">
+          <label>Old / Cut Price (Optional Rs.)</label>
+          <input id="p-old" type="number" min="0" placeholder="4500">
+        </div>
+        <div class="fg">
+          <label>Stock Status</label>
+          <select id="p-stock">
+            <option value="In Stock">In Stock</option>
+            <option value="Limited Stock">Limited Stock</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="fg">
+          <label>Available Sizes (Comma se alag karein)</label>
+          <input id="p-sizes" value="39, 40, 41, 42, 43, 44">
+          <div class="chips">
+            <button type="button" class="chip" onclick="setPresetSizes('39, 40, 41, 42, 43, 44')">Men (39-44)</button>
+            <button type="button" class="chip" onclick="setPresetSizes('36, 37, 38, 39, 40, 41')">Women (36-41)</button>
+            <button type="button" class="chip" onclick="setPresetSizes('28, 30, 32, 34, 35')">Kids (28-35)</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Color Swatches (Hex codes comma se alag karein)</label>
+          <input id="p-colors" value="#111111, #6b4423, #C9A227">
+          <div class="chips" style="align-items:center">
+            <span style="font-size:11px;color:var(--muted)">Quick add:</span>
+            <button type="button" class="swatch-btn" style="background:#111111" title="Black" onclick="addColor('#111111')"></button>
+            <button type="button" class="swatch-btn" style="background:#6b4423" title="Brown" onclick="addColor('#6b4423')"></button>
+            <button type="button" class="swatch-btn" style="background:#ffffff" title="White" onclick="addColor('#ffffff')"></button>
+            <button type="button" class="swatch-btn" style="background:#C9A227" title="Gold" onclick="addColor('#C9A227')"></button>
+            <button type="button" class="swatch-btn" style="background:#1e3a8a" title="Navy" onclick="addColor('#1e3a8a')"></button>
+            <button type="button" class="swatch-btn" style="background:#7f1d1d" title="Maroon" onclick="addColor('#7f1d1d')"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Product Photos (Pehli photo main card par dikhegi)</label>
+        <div class="dropzone">
+          <label class="btn btn-gold btn-sm" style="cursor:pointer">
+            📷 Choose Photos from Device
+            <input type="file" accept="image/*" multiple hidden onchange="handleProdImgs(event)">
+          </label>
+          <p>Multiple angles select kar sakte hain — automatic size optimize ho jayega.</p>
+          <div class="img-strip" id="p-img-preview"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-dark" style="width:100%;padding:13px;font-size:15px" onclick="saveProduct()">
+        💾 Save Shoe to Catalog
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>📦 Catalog Products (<span id="p-count">0</span>)</h2>
+      </div>
+      <div class="toolbar">
+        <input id="adm-search" placeholder="Search shoe name or code..." oninput="renderProducts()">
+        <select id="adm-cat-filter" onchange="renderProducts()">
+          <option value="All">All Categories</option>
+          <option value="Men">Men</option>
+          <option value="Women">Women</option>
+          <option value="Kids">Kids</option>
+          <option value="Sneakers">Sneakers</option>
+          <option value="Formal">Formal</option>
+          <option value="Sandals">Sandals</option>
+        </select>
+      </div>
+      <div id="prod-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MEDIA -->
+  <section id="t-med" class="sec">
+    <div class="card">
+      <div class="card-head"><h2>🟡 Brand Logo</h2></div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <img id="logo-prev" alt="Logo" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);background:#111">
+        <div>
+          <label class="btn btn-dark btn-sm" style="cursor:pointer">
+            Upload / Change Logo
+            <input type="file" accept="image/*" hidden onchange="uploadSingle(event,'logo')">
+          </label>
+          <p style="font-size:12px;color:var(--muted);margin-top:6px">Round header logo ke liye square photo best hai.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>🖼️ Home Slider Banners (Wide / 16:9)</h2>
+        <label class="btn btn-gold btn-sm" style="cursor:pointer">
+          + Add Banners
+          <input type="file" accept="image/*" multiple hidden onchange="uploadMulti(event,'banners')">
+        </label>
+      </div>
+      <div class="img-strip" id="banner-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>📸 Promo Strip Square Tiles</h2>
+        <label class="btn btn-gold btn-sm" style="cursor:pointer">
+          + Add Promo Tiles
+          <input type="file" accept="image/*" multiple hidden onchange="uploadMulti(event,'promos')">
+        </label>
+      </div>
+      <div class="img-strip" id="promo-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REVIEWS -->
+  <section id="t-rev" class="sec">
+    <div class="card">
+      <div class="card-head"><h2>⭐ Naya Customer Review Add Karein</h2></div>
+      <div class="g3">
+        <div class="fg"><label>Customer Name</label><input id="r-name" placeholder="Hamza Siddiqui"></div>
+        <div class="fg"><label>City</label><input id="r-city" placeholder="Karachi"></div>
+        <div class="fg">
+          <label>Rating</label>
+          <select id="r-star">
+            <option value="5">5 Stars (★★★★★)</option>
+            <option value="4">4 Stars (★★★★☆)</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Customer Feedback</label>
+        <textarea id="r-text" rows="2" placeholder="Shoes ki quality, sole aur comfort bohat zabardast hai!"></textarea>
+      </div>
+      <button class="btn btn-dark" onclick="addReview()">➕ Add Review</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>💬 Active Reviews (<span id="r-count">0</span>)</h2></div>
+      <div id="rev-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS -->
+  <section id="t-cfg" class="sec">
+    <div class="card">
+      <div class="card-head"><h2>⚙️ Shop &amp; WhatsApp Order Settings</h2></div>
+      <div class="g2">
+        <div class="fg"><label>Brand / Store Name</label><input id="c-brand"></div>
+        <div class="fg"><label>WhatsApp Number (92 ke saath, baghair +)</label><input id="c-wa" placeholder="923182980651"></div>
+        <div class="fg"><label>Display Phone Number</label><input id="c-ph" placeholder="03182980651"></div>
+        <div class="fg"><label>Shop Number / Outlet Tag</label><input id="c-shop" placeholder="Shop No. 00"></div>
+      </div>
+      <div class="fg"><label>Complete Shop Address</label><input id="c-addr"></div>
+      <div class="fg"><label>Delivery Information</label><textarea id="c-del" rows="2"></textarea></div>
+      <div class="fg"><label>Return &amp; Exchange Policy</label><textarea id="c-ret" rows="2"></textarea></div>
+      <button class="btn btn-dark" onclick="saveCfg()">💾 Save Settings</button>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Publish Bar -->
+<div class="pub-bar">
+  <div class="pub-in">
+    <div class="pub-status">
+      Store: <b id="pub-brand">MK SHOES &amp; COLLECTION</b> • <b id="pub-cnt">0</b> shoes ready
+    </div>
+    <button class="btn btn-gold" onclick="exportWebsite()">
+      ⬇️ Download Updated index.html
+    </button>
+  </div>
+</div>
+
+<div id="toast">Saved!</div>
+
+<script>
+const DEFAULT_DB = {
+  cfg: {
+    wa: '923182980651',
+    brand: 'MK SHOES & COLLECTION',
+    addr: 'Shop No. 00, Main Market, Karachi',
+    ph: '03182980651',
+    shop: 'Shop No. 00',
+    del: 'Nationwide delivery in 3-5 working days. Cash on Delivery available across Pakistan.',
+    ret: '7-day easy size exchange or return on unworn shoes in original box.'
+  },
+  logo: '',
+  banners: [],
+  promos: [],
+  prods: [],
+  revs: [
+    {n:'Ahmed Khan', c:'Karachi', s:5, t:'Quality aur finishing bohat zabardast hai. Bilkul waisi hi cheez mili jaisi tasveer mein thi.'},
+    {n:'Usman Tariq', c:'Lahore', s:5, t:'Fast delivery aur comfortable fitting. Highly recommended!'},
+    {n:'Bilal Sheikh', c:'Islamabad', s:5, t:'Price ke hisab se premium look hai. Dobara zaroor order karunga.'}
+  ]
+};
+
+let DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+let tempProdImgs = [];
+
+function loadSaved(){
+  try {
+    const raw = localStorage.getItem('mk_pro_admin_v1');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      DB = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DB)), parsed);
+      DB.cfg = Object.assign({}, DEFAULT_DB.cfg, parsed.cfg || {});
+    }
+  } catch(e){}
+}
+
+function saveLocal(){
+  try {
+    localStorage.setItem('mk_pro_admin_v1', JSON.stringify(DB));
+  } catch(e){}
+}
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>el.classList.remove('on'), 2400);
+}
+
+function switchTab(id, btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+function setPresetSizes(val){
+  document.getElementById('p-sizes').value = val;
+}
+
+function addColor(hex){
+  const inp = document.getElementById('p-colors');
+  const parts = inp.value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(!parts.includes(hex)) parts.push(hex);
+  inp.value = parts.join(', ');
+}
+
+function compressImg(file, maxW=900, quality=0.82){
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if(w > maxW){ h = Math.round(h * (maxW / w)); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function resetDemoData(){
+  if(!confirm('Kya aap sample shoes aur settings load karna chahte hain?')) return;
+  const sampleImg = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#141519"/><circle cx="200" cy="200" r="145" fill="none" stroke="#d4af37" stroke-width="3"/><text x="200" y="190" text-anchor="middle" fill="#d4af37" font-family="Arial,sans-serif" font-size="24" font-weight="bold">MK SHOES</text><text x="200" y="224" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="14">PREMIUM COLLECTION</text></svg>');
+  DB.logo = sampleImg;
+  DB.prods = [
+    {id:'1', code:'MK-01', name:'MK ROYAL BLACK LOAFER', cat:'Formal', price:3699, old:4600, stock:'In Stock', sizes:['40','41','42','43','44'], colors:['#111111','#C9A227'], imgs:[sampleImg]},
+    {id:'2', code:'MK-02', name:'MK URBAN RUNNER SNEAKER', cat:'Sneakers', price:3299, old:4200, stock:'In Stock', sizes:['39','40','41','42','43'], colors:['#ffffff','#111111'], imgs:[sampleImg]}
+  ];
+  saveLocal();
+  renderAll();
+  toast('Sample data load ho gaya!');
+}
+
+function importHTML(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const txt = ev.target.result;
+    try {
+      const cfgMatch = txt.match(/const CFG\s*=\s*(\{[\s\S]*?\});/);
+      if(cfgMatch) DB.cfg = Object.assign({}, DB.cfg, eval('(' + cfgMatch[1] + ')'));
+
+      const imgMatch = txt.match(/const IMG\s*=\s*(\{[\s\S]*?\});/);
+      if(imgMatch){
+        const imgObj = eval('(' + imgMatch[1] + ')');
+        if(imgObj.logo) DB.logo = imgObj.logo;
+        if(Array.isArray(imgObj.bn)) DB.banners = imgObj.bn;
+        if(Array.isArray(imgObj.pt)) DB.promos = imgObj.pt;
+
+        const prodsMatch = txt.match(/const PRODS\s*=\s*(\[[\s\S]*?\]);/);
+        if(prodsMatch){
+          const rawProds = eval('(' + prodsMatch[1] + ')');
+          DB.prods = rawProds.map((p, i) => ({
+            id: p.id || String(i+1),
+            code: p.code || ('MK-' + (i+1)),
+            name: p.name || ('MK ARTICLE #' + (i+1)),
+            cat: p.cat || 'Men',
+            price: Number(p.price) || 2999,
+            old: Number(p.old) || 0,
+            stock: p.stock || 'In Stock',
+            sizes: p.sizes || ['40','41','42','43'],
+            colors: p.colors || ['#111111'],
+            imgs: p.imgs || imgObj[p.imgKey] || imgObj[String(i+1)] || []
+          }));
+        } else {
+          DB.prods = [];
+          Object.keys(imgObj).forEach(k => {
+            if(!isNaN(k) && Array.isArray(imgObj[k])){
+              DB.prods.push({
+                id: k,
+                code: 'MK-' + k,
+                name: 'MK COLLECTION ARTICLE #' + k,
+                cat: 'Men',
+                price: 3499,
+                old: 4499,
+                stock: 'In Stock',
+                sizes: ['39','40','41','42','43','44'],
+                colors: ['#111111','#C9A227'],
+                imgs: imgObj[k]
+              });
+            }
+          });
+        }
+      }
+
+      const revMatch = txt.match(/const REVS\s*=\s*(\[[\s\S]*?\]);/);
+      if(revMatch && Array.isArray(eval('(' + revMatch[1] + ')'))) {
+        DB.revs = eval('(' + revMatch[1] + ')');
+      }
+
+      saveLocal();
+      renderAll();
+      toast('Purani website ka data import ho gaya!');
+    } catch(err){
+      alert('Import mein error aaya: ' + err.message);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+async function handleProdImgs(e){
+  const files = Array.from(e.target.files || []);
+  for(const f of files){
+    tempProdImgs.push(await compressImg(f, 850, 0.82));
+  }
+  renderTempImgs();
+  e.target.value = '';
+}
+
+function renderTempImgs(){
+  const box = document.getElementById('p-img-preview');
+  box.innerHTML = tempProdImgs.map((src, i) => `
+    <div class="img-tile">
+      <img src="${src}">
+      ${i === 0 ? '<div class="main-tag">Main Photo</div>' : ''}
+      <button type="button" class="del-x" onclick="tempProdImgs.splice(${i},1);renderTempImgs()">×</button>
+    </div>
+  `).join('');
+}
+
+function saveProduct(){
+  const name = document.getElementById('p-name').value.trim();
+  const price = Number(document.getElementById('p-price').value);
+  if(!name || !price){
+    alert('Shoe ka naam aur price likhna zaroori hai!');
+    return;
+  }
+  if(!tempProdImgs.length){
+    alert('Kam az kam 1 photo select karein!');
+    return;
+  }
+
+  const item = {
+    id: Date.now().toString(),
+    code: document.getElementById('p-code').value.trim(),
+    name,
+    cat: document.getElementById('p-cat').value,
+    price,
+    old: Number(document.getElementById('p-old').value) || 0,
+    stock: document.getElementById('p-stock').value,
+    sizes: document.getElementById('p-sizes').value.split(',').map(s=>s.trim()).filter(Boolean),
+    colors: document.getElementById('p-colors').value.split(',').map(c=>c.trim()).filter(Boolean),
+    imgs: [...tempProdImgs]
+  };
+
+  const idx = Number(document.getElementById('edit-idx').value);
+  if(idx >= 0 && DB.prods[idx]){
+    item.id = DB.prods[idx].id;
+    DB.prods[idx] = item;
+    toast('Shoe update ho gaya!');
+  } else {
+    DB.prods.unshift(item);
+    toast('Naya shoe add ho gaya!');
+  }
+
+  resetProdForm();
+  saveLocal();
+  renderProducts();
+  updateStats();
+}
+
+function editProduct(idx){
+  const p = DB.prods[idx];
+  if(!p) return;
+  document.getElementById('edit-idx').value = idx;
+  document.getElementById('form-title').textContent = '✏️ Edit Shoe: ' + p.name;
+  document.getElementById('p-name').value = p.name || '';
+  document.getElementById('p-code').value = p.code || '';
+  document.getElementById('p-cat').value = p.cat || 'Men';
+  document.getElementById('p-price').value = p.price || '';
+  document.getElementById('p-old').value = p.old || '';
+  document.getElementById('p-stock').value = p.stock || 'In Stock';
+  document.getElementById('p-sizes').value = (p.sizes || []).join(', ');
+  document.getElementById('p-colors').value = (p.colors || []).join(', ');
+  tempProdImgs = [...(p.imgs || [])];
+  renderTempImgs();
+  document.getElementById('cancel-edit').style.display = 'inline-flex';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function resetProdForm(){
+  document.getElementById('edit-idx').value = -1;
+  document.getElementById('form-title').textContent = '➕ Naya Shoe Add Karein';
+  document.getElementById('p-name').value = '';
+  document.getElementById('p-code').value = '';
+  document.getElementById('p-price').value = '';
+  document.getElementById('p-old').value = '';
+  tempProdImgs = [];
+  renderTempImgs();
+  document.getElementById('cancel-edit').style.display = 'none';
+}
+
+function delProduct(idx){
+  if(!confirm('Kya aap waqai yeh shoe delete karna chahte hain?')) return;
+  DB.prods.splice(idx, 1);
+  saveLocal();
+  renderProducts();
+  updateStats();
+  toast('Shoe delete ho gaya');
+}
+
+function renderProducts(){
+  const q = (document.getElementById('adm-search').value || '').toLowerCase();
+  const cat = document.getElementById('adm-cat-filter').value;
+
+  const filtered = DB.prods
+    .map((p, realIdx) => ({p, realIdx}))
+    .filter(({p}) => {
+      const okCat = cat === 'All' || p.cat === cat;
+      const okQ = !q || (p.name||'').toLowerCase().includes(q) || (p.code||'').toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+
+  document.getElementById('p-count').textContent = filtered.length;
+  document.getElementById('prod-list').innerHTML = filtered.map(({p, realIdx}) => `
+    <div class="prod-card">
+      <img class="prod-thumb" src="${(p.imgs && p.imgs[0]) || ''}" alt="">
+      <div class="prod-meta">
+        <h4>${p.name}</h4>
+        <div class="prod-price">
+          Rs. ${Number(p.price).toLocaleString()}
+          ${p.old ? `<s>Rs. ${Number(p.old).toLocaleString()}</s>` : ''}
+        </div>
+        <div class="prod-badges">
+          <span class="badge badge-gold">${p.cat || 'Men'}</span>
+          ${p.code ? `<span class="badge">#${p.code}</span>` : ''}
+          <span class="badge">${(p.imgs||[]).length} Photos</span>
+          <span class="badge">${(p.sizes||[]).length} Sizes</span>
+        </div>
+      </div>
+      <div class="prod-btns">
+        <button class="btn btn-light btn-sm" onclick="editProduct(${realIdx})">✏️ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="delProduct(${realIdx})">🗑️ Delete</button>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--muted);font-size:13px;padding:12px 0">Koi product nahi mila. Upar form se naya shoe add karein.</p>';
+}
+
+async function uploadSingle(e, key){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  DB[key] = await compressImg(f, 450, 0.85);
+  saveLocal();
+  renderMedia();
+  updateStats();
+  toast('Logo update ho gaya!');
+  e.target.value = '';
+}
+
+async function uploadMulti(e, key){
+  const files = Array.from(e.target.files || []);
+  for(const f of files){
+    const maxW = key === 'banners' ? 1200 : 600;
+    DB[key].push(await compressImg(f, maxW, 0.82));
+  }
+  saveLocal();
+  renderMedia();
+  updateStats();
+  toast('Images add ho gayin!');
+  e.target.value = '';
+}
+
+function renderMedia(){
+  if(DB.logo) document.getElementById('logo-prev').src = DB.logo;
+  document.getElementById('banner-list').innerHTML = (DB.banners || []).map((src, i) => `
+    <div class="img-tile" style="width:148px;height:84px">
+      <img src="${src}">
+      <button type="button" class="del-x" onclick="DB.banners.splice(${i},1);saveLocal();renderMedia();updateStats()">×</button>
+    </div>
+  `).join('') || '<span style="font-size:12px;color:var(--muted)">Abhi koi banner nahi hai.</span>';
+
+  document.getElementById('promo-list').innerHTML = (DB.promos || []).map((src, i) => `
+    <div class="img-tile">
+      <img src="${src}">
+      <button type="button" class="del-x" onclick="DB.promos.splice(${i},1);saveLocal();renderMedia();updateStats()">×</button>
+    </div>
+  `).join('') || '<span style="font-size:12px;color:var(--muted)">Abhi koi promo tile nahi hai.</span>';
+}
+
+function addReview(){
+  const n = document.getElementById('r-name').value.trim();
+  const c = document.getElementById('r-city').value.trim() || 'Pakistan';
+  const s = Number(document.getElementById('r-star').value) || 5;
+  const t = document.getElementById('r-text').value.trim();
+  if(!n || !t){
+    alert('Customer ka naam aur review likhna zaroori hai!');
+    return;
+  }
+  DB.revs.unshift({n, c, s, t});
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-city').value = '';
+  document.getElementById('r-text').value = '';
+  saveLocal();
+  renderReviews();
+  updateStats();
+  toast('Review add ho gaya!');
+}
+
+function renderReviews(){
+  document.getElementById('r-count').textContent = DB.revs.length;
+  document.getElementById('rev-list').innerHTML = DB.revs.map((r, i) => `
+    <div class="rev-card">
+      <div>
+        <div class="stars">${'★'.repeat(r.s || 5)}${'☆'.repeat(5 - (r.s || 5))}</div>
+        <div style="font-weight:800;font-size:14px;margin-top:2px">${r.n} <span style="font-weight:600;color:var(--muted);font-size:12px">• ${r.c || ''}</span></div>
+        <p style="font-size:13px;color:#374151;margin-top:4px">${r.t}</p>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="DB.revs.splice(${i},1);saveLocal();renderReviews();updateStats()">Delete</button>
+    </div>
+  `).join('');
+}
+
+function loadCfg(){
+  document.getElementById('c-brand').value = DB.cfg.brand || '';
+  document.getElementById('c-wa').value = DB.cfg.wa || '';
+  document.getElementById('c-ph').value = DB.cfg.ph || '';
+  document.getElementById('c-shop').value = DB.cfg.shop || '';
+  document.getElementById('c-addr').value = DB.cfg.addr || '';
+  document.getElementById('c-del').value = DB.cfg.del || '';
+  document.getElementById('c-ret').value = DB.cfg.ret || '';
+}
+
+function saveCfg(){
+  DB.cfg.brand = document.getElementById('c-brand').value.trim() || 'MK SHOES & COLLECTION';
+  DB.cfg.wa = document.getElementById('c-wa').value.trim().replace(/[^0-9]/g,'');
+  DB.cfg.ph = document.getElementById('c-ph').value.trim();
+  DB.cfg.shop = document.getElementById('c-shop').value.trim();
+  DB.cfg.addr = document.getElementById('c-addr').value.trim();
+  DB.cfg.del = document.getElementById('c-del').value.trim();
+  DB.cfg.ret = document.getElementById('c-ret').value.trim();
+  saveLocal();
+  updateStats();
+  toast('Shop settings save ho gayin!');
+}
+
+function updateStats(){
+  document.getElementById('k-prods').textContent = DB.prods.length;
+  document.getElementById('k-med').textContent = (DB.banners.length + DB.promos.length + (DB.logo ? 1 : 0));
+  document.getElementById('k-revs').textContent = DB.revs.length;
+  document.getElementById('k-wa').textContent = DB.cfg.wa ? ('+' + DB.cfg.wa) : 'Not Set';
+  document.getElementById('pub-brand').textContent = DB.cfg.brand || 'MK SHOES & COLLECTION';
+  document.getElementById('pub-cnt').textContent = DB.prods.length;
+}
+
+function renderAll(){
+  renderProducts();
+  renderMedia();
+  renderReviews();
+  loadCfg();
+  updateStats();
+}
+
+function exportWebsite(){
+  const imgMap = { logo: DB.logo, bn: DB.banners, pt: DB.promos };
+  const cleanProds = DB.prods.map((p, i) => {
+    const key = String(i + 1);
+    imgMap[key] = p.imgs || [];
+    return {
+      id: p.id || key,
+      code: p.code || '',
+      name: p.name,
+      cat: p.cat || 'Men',
+      price: Number(p.price) || 0,
+      old: Number(p.old) || 0,
+      stock: p.stock || 'In Stock',
+      sizes: p.sizes || [],
+      colors: p.colors || [],
+      imgKey: key
+    };
+  });
+
+  const siteHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${(DB.cfg.brand || 'MK SHOES & COLLECTION').replace(/</g,'&lt;')}</title>
+<style>
+:root{--k:#111;--g:#C9A227;--o:#F7F5F0;--l:#e7e4dc}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--k);line-height:1.4}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+header{position:sticky;top:0;z-index:30;width:100%;height:74px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid var(--l)}
+.hl{display:flex;align-items:center;gap:12px}
+.lg{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--g);background:#000}
+.br{font-weight:800;letter-spacing:.04em;font-size:clamp(13px,3.8vw,19px);line-height:1.15}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:#fff;border-bottom:1px solid var(--l);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{padding:8px 16px;border-radius:99px;border:1.5px solid var(--l);font-size:13px;font-weight:700;white-space:nowrap}
+.cats button.on{background:var(--k);color:var(--g);border-color:var(--g)}
+main{max-width:1180px;margin:auto;padding:16px 12px 34px}
+.bn{overflow:hidden;aspect-ratio:16/9;max-height:420px;width:100%;background:var(--o)}
+.bt{display:flex;height:100%;transition:transform .5s}.bt img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+.pt{display:flex;overflow-x:auto;scrollbar-width:none}.pt::-webkit-scrollbar{display:none}
+.pi{flex:0 0 33.3333%;aspect-ratio:1/1}.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.hd h2{font-size:20px}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+@media(min-width:700px){.gd{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.cd{cursor:pointer}
+.im{aspect-ratio:1;overflow:hidden;background:var(--o);border-radius:10px}
+.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.cd:hover .im img{transform:scale(1.04)}
+.cd h3{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr s{color:#999;font-size:12px;margin-right:6px}.pr b{font-size:15px}
+.sw{display:flex;gap:6px;margin-top:6px}.sw i{display:block;width:18px;height:18px;border-radius:5px;border:1px solid #ccc}
+.rs{background:var(--o);padding:28px 0 42px}.rs h2{text-align:center;margin-bottom:16px;font-size:20px}
+.rv{display:flex;gap:12px;overflow-x:auto;padding:0 14px;scrollbar-width:none}.rv::-webkit-scrollbar{display:none}
+.rc{flex:0 0 260px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px}
+.star{color:var(--g);letter-spacing:2px;margin-bottom:4px}
+footer{background:var(--k);color:#e9e6dc;text-align:center;padding:32px 18px}
+footer h2{color:var(--g);font-size:18px;margin-bottom:14px}
+.fi{max-width:540px;margin:auto;text-align:left;display:grid;gap:10px;font-size:14px}.fi b{color:var(--g);display:block;font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s;z-index:50}
+.ov.on{opacity:1;visibility:visible}
+.sh{position:relative;background:#fff;width:100%;max-width:500px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+.x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--o);font-size:20px;display:grid;place-items:center}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}.sl img{flex:0 0 100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center;border-radius:12px}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.sz button{min-width:46px;padding:9px;border:1.5px solid var(--l);border-radius:10px;font-weight:700}.sz button.on{background:var(--k);color:var(--g);border-color:var(--g)}
+.wb{width:100%;padding:14px;border-radius:12px;background:#25D366;color:#fff;font-weight:800;font-size:15px;margin-top:10px}
+.in{width:100%;padding:11px 12px;border:1.5px solid var(--l);border-radius:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hl"><img class="lg" id="h-lg" alt="Logo"><span class="br" id="h-br"></span></div>
+  <input id="srch" placeholder="Search shoes..." style="padding:8px 14px;border:1.5px solid var(--l);border-radius:99px;width:150px;font-size:14px" oninput="render()">
+</header>
+<section class="bn" id="bn-sec"><div class="bt" id="bt"></div></section>
+<section class="pt" id="pt"></section>
+<div class="cats" id="cats"></div>
+<main>
+  <div class="hd"><h2>Our Collection</h2><span id="cnt" style="font-size:13px;color:#777"></span></div>
+  <div class="gd" id="gd"></div>
+</main>
+<section class="rs"><h2>Customer Reviews</h2><div class="rv" id="rv"></div></section>
+<footer id="ft"></footer>
+<div class="ov" id="md" onclick="if(event.target===this)this.classList.remove('on')"><div class="sh" id="mc"></div></div>
+<script>
+const CFG=${JSON.stringify(DB.cfg)};
+const IMG=${JSON.stringify(imgMap)};
+const PRODS=${JSON.stringify(cleanProds)};
+const REVS=${JSON.stringify(DB.revs)};
+let curCat='All', selSize='', selColor='';
+
+document.getElementById('h-br').textContent = CFG.brand || '';
+if(IMG.logo) document.getElementById('h-lg').src = IMG.logo;
+if(IMG.bn && IMG.bn.length){
+  document.getElementById('bt').innerHTML = IMG.bn.map(s=>'<img src="'+s+'">').join('');
+  let bi=0;
+  setInterval(()=>{
+    bi=(bi+1)%IMG.bn.length;
+    document.getElementById('bt').style.transform='translateX(-'+(bi*100)+'%)';
+  },3500);
+} else {
+  document.getElementById('bn-sec').style.display='none';
+}
+if(IMG.pt && IMG.pt.length){
+  document.getElementById('pt').innerHTML = IMG.pt.map(s=>'<div class="pi"><img src="'+s+'"></div>').join('');
+}
+
+const allCats = ['All', ...new Set(PRODS.map(p=>p.cat).filter(Boolean))];
+document.getElementById('cats').innerHTML = allCats.map(c=>'<button class="'+(c===curCat?'on':'')+'" onclick="setCat(\''+c+'\',this)">'+c+'</button>').join('');
+
+function setCat(c,b){
+  curCat=c;
+  document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  render();
+}
+
+function render(){
+  const q = document.getElementById('srch').value.toLowerCase();
+  const list = PRODS.filter(p => (curCat==='All' || p.cat===curCat) && ((p.name||'').toLowerCase().includes(q) || (p.code||'').toLowerCase().includes(q)));
+  document.getElementById('cnt').textContent = list.length + ' items';
+  document.getElementById('gd').innerHTML = list.map(p=>{
+    const pics = IMG[p.imgKey] || [];
+    const realIdx = PRODS.indexOf(p);
+    return '<div class="cd" onclick="openProd('+realIdx+')">'+
+      '<div class="im"><img src="'+(pics[0]||'')+'" loading="lazy"></div>'+
+      '<h3>'+p.name+'</h3>'+
+      '<div class="pr">'+(p.old?'<s>Rs. '+p.old+'</s>':'')+'<b>Rs. '+p.price+'</b></div>'+
+      '<div class="sw">'+(p.colors||[]).map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+function openProd(idx){
+  const p = PRODS[idx];
+  const pics = IMG[p.imgKey] || [];
+  selSize = (p.sizes && p.sizes[0]) || '';
+  selColor = (p.colors && p.colors[0]) || '';
+  document.getElementById('mc').innerHTML = '<button class="x" onclick="document.getElementById(\'md\').classList.remove(\'on\')">×</button>'+
+    '<div class="sl">'+pics.map(s=>'<img src="'+s+'">').join('')+'</div>'+
+    '<h2 style="margin:12px 0 4px;font-size:18px">'+p.name+'</h2>'+
+    (p.code ? '<div style="font-size:12px;color:#777;margin-bottom:6px">Article: '+p.code+'</div>' : '')+
+    '<div class="pr" style="margin-bottom:12px">'+(p.old?'<s>Rs. '+p.old+'</s>':'')+'<b style="font-size:18px">Rs. '+p.price+'</b></div>'+
+    ((p.sizes&&p.sizes.length) ? '<b style="font-size:13px">Select Size:</b><div class="sz">'+p.sizes.map((s,i)=>'<button class="'+(i===0?'on':'')+'" onclick="selSize=\''+s+'\';this.parentNode.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+s+'</button>').join('')+'</div>' : '')+
+    '<input class="in" id="o-name" placeholder="Apna Naam">'+
+    '<input class="in" id="o-city" placeholder="City & Complete Address">'+
+    '<button class="wb" onclick="orderWA('+idx+')">Order on WhatsApp</button>';
+  document.getElementById('md').classList.add('on');
+}
+
+function orderWA(idx){
+  const p = PRODS[idx];
+  const nm = document.getElementById('o-name').value.trim();
+  const ad = document.getElementById('o-city').value.trim();
+  if(!nm || !ad){ alert('Naam aur Address zaroor likhein!'); return; }
+  const msg = 'Assalam-o-Alaikum! Mujhe yeh shoe order karna hai:\n*Article:* '+p.name+(p.code?' ('+p.code+')':'')+'\n*Price:* Rs. '+p.price+(selSize?'\n*Size:* '+selSize:'')+'\n*Name:* '+nm+'\n*Address:* '+ad;
+  window.open('https://wa.me/'+(CFG.wa||'923182980651')+'?text='+encodeURIComponent(msg), '_blank');
+}
+
+document.getElementById('rv').innerHTML = (REVS||[]).map(r=>'<div class="rc"><div class="star">'+'★'.repeat(r.s||5)+'</div><p style="font-size:14px;margin-bottom:6px">'+r.t+'</p><small style="color:#777"><b>'+r.n+'</b>'+(r.c?' - '+r.c:'')+'</small></div>').join('');
+document.getElementById('ft').innerHTML = '<h2>'+(CFG.brand||'')+'</h2><div class="fi"><div><b>ADDRESS</b>'+(CFG.addr||'')+'</div><div><b>PHONE / WHATSAPP</b>'+(CFG.ph||'')+'</div><div><b>DELIVERY</b>'+(CFG.del||'')+'</div><div><b>RETURN POLICY</b>'+(CFG.ret||'')+'</div></div>';
+render();
+<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([siteHTML], {type: 'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+  toast('Nayi index.html download ho gayi!');
+}
+
+loadSaved();
+renderAll();
+</script>
+</body>
+</html>
